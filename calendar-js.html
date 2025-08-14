@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>      /* Light theme */
+        :root {
+  --bg: #ffffff;
+  --text: #1f2937;
+  --text-disabled: #9ca3af;
+  --active-bg: #2563eb;
+  --active-text: #ffffff;
+  --selected-bg: #f59e0b;      /* Amber for selected date */
+  --selected-text: #ffffff;    /* White text on selected date */
+  --nav-bg: #e5e7eb;           /* Light gray for next/prev buttons */
+  --nav-text: #374151;         /* Dark gray text for nav buttons */
+}
+
+[data-theme="dark"] {
+  --bg: #1f2937;
+  --text: #f3f4f6;
+  --text-disabled: #6b7280;
+  --active-bg: #3b82f6;
+  --active-text: #ffffff;
+  --selected-bg: #fbbf24;      /* Softer amber for dark mode */
+  --selected-text: #1f2937;    /* Dark text for better contrast */
+  --nav-bg: #374151;           /* Dark gray nav background */
+  --nav-text: #f3f4f6;         /* Light text for nav buttons */
+}
+
+
+        body{ 
+            font-family: sans-serif;
+            font-size: 18px;
+            display: flex;
+        }
+
+    .calender-container{
+        display: inline-flex;
+        flex-direction: column;
+        box-shadow: 0 2px 18px rgba(0, 0, 0, 0.1);
+        background: var(--bg);
+        margin: auto;
+        padding: 1rem 4rem;
+        gap: 1rem 0;
+         
+        
+    }
+    .calender-container > header{
+        flex-grow: 0;
+       
+    }
+
+    .header-content{
+        display: flex;
+        position: relative;
+        
+        padding-top: 1rem;
+        
+    }
+
+    .header-content button{
+        background: var(--bg);
+        border: none;
+        padding: 1rem;
+        cursor: pointer;
+    }
+
+    .current-day{
+        position: absolute;
+        right: 10px;
+        top: 0;
+        
+    }
+
+    .current-day button{
+        border: none;
+        background: transparent;
+        padding: 0.1rem;
+        border: 2px solid var(--text);        
+        border-radius: 0.5rem;
+        color: #3b82f6;
+    }
+    
+    .center-button{
+        vertical-align: middle;
+        display: flex;
+        background: red;
+        border: none;
+        outline: none;
+        background: var(--nav-bg) ;
+        
+        
+    }
+
+    .center-button select{
+        border: none;
+        padding: 1rem;
+        border-bottom: 2px solid red;
+        cursor: pointer;
+    }
+
+    .center-button select:focus{
+        border: none;
+    }
+
+    .left-button, .right-button{
+        text-align: left;
+        flex-grow: 1;
+        display: flex;
+    }
+
+    .right-button{
+        justify-content: flex-end;
+    }
+
+    .calender-main{
+        
+        display: flex;
+    }
+
+    .calender-table{
+        flex-grow: 1;
+    }
+
+    .calender-days th{
+       font-weight: 100;
+       padding: 0.7rem;
+       font-size: 1rem;
+       color: var(--active-bg);
+    }
+.dates{
+    border: none;
+    padding: 0.7rem;
+    display: block;
+    margin: 0.3rem;
+    background-color: var(--bg);
+    width: 30px;
+    height: 30px;
+    display: flex;
+    color: #2F4F4F;
+    align-items: center;
+    justify-content: center;
+
+ }
+.dates.disabled{
+    color: var(--text-disabled);
+}
+.dates.active {
+    background: var(--selected-bg);
+    color: var(--selected-text);
+    border-radius: 50%;
+    text-align: center;
+}
+
+       
+    </style>
+</head>
+<body>
+    <article class="calender-container">
+        <header class="calender-header">
+            <div class="header-content">
+                
+                <div class="current-day">
+                    <button>23</button>
+                </div>
+
+                <div class="left-button">
+                    <button class="left-arrow-double">
+                        <i class="fas fa-angle-double-left"></i> 
+                    </button>
+                    <button class="left-arrow-single">
+                        <i class="fas fa-angle-left"></i> 
+                    </button>
+                </div>    
+                
+                <div class="center-button">
+                    <select class="select-year" id="">
+                        
+                    </select>
+                </div>
+                    
+                <div class="right-button">
+                    <button class="right-arrow-single">
+                        <i class="fas fa-angle-right"></i>
+                    </button>
+                    <button class="right-arrow-double">
+                        <i class="fas fa-angle-double-right"></i>  
+                    </button>
+                </div>    
+
+            </div>
+            
+        </header>
+
+            <main class="calender-main">
+                <table class="calender-table">
+                    <thead class="calender-head">
+                        <tr class="calender-days">
+                            <th>Mon</th>
+                            <th>Tue</th>
+                            <th>Wed</th>
+                            <th>Thu</th>
+                            <th>Fri</th>
+                            <th>Sat</th>
+                            <th>Sun</th>
+                        </tr>
+                    </thead>
+                    <tbody class="calender-dates">
+                        <tr class="calender-rows">
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                        </tr>
+                        <tr class="calender-rows">
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                        </tr>
+                        <tr class="calender-rows">
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                        </tr>
+                        <tr class="calender-rows">
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                        </tr>
+                        <tr class="calender-rows">
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                        </tr>
+                        <tr class="calender-rows">
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                            <td><button class="dates"></button></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </main>
+    </article>
+
+    <script>
+
+        class calenderDisplay{
+            
+            constructor(){
+                this.currentDate;
+                this.selectedDate = new Date();
+                this.previousButton = document.querySelector(".left-button");
+                this.nextButton = document.querySelector(".right-button");
+                this.centerButton = document.querySelector(".center-button");
+                this.selectYear = document.querySelector(".select-year");
+                this.calenderRows = document.querySelectorAll(".calender-rows");
+                this.calenderCells = document.querySelectorAll(".dates");
+                this.navigation = document.querySelector(".header-content");
+                this.today = document.querySelector(".current-day button");
+                this.previousIndex = null;
+                this.months = [
+                    "January", "February", "March", "April", "May", "June",
+                    "July", "August", "September", "October", "November", "December"
+                ];
+
+                //init
+
+                this.displayDate();
+                this.attachNavigation();
+                this.fillCombo();
+                this.yearSelectHandler();
+                this.showToday();
+
+                
+            }
+
+            get currentDate(){
+                return new Date();
+            }
+
+            displayDate(dt = this.currentDate) {
+                let lastDayOfPreviousMonth = this.getLastDate(dt, 0);
+                let lastDayOfCurrentMonth = this.getLastDate(dt, 1)
+                let firstDay = (this.getFirstDate(dt) + 6) % 7;
+                
+                
+                // for current date
+                for(let i = firstDay, day = 1; day <= lastDayOfCurrentMonth; i++, day++){
+                   this.populateCalender(i, day, false);
+                }
+                // for previous 
+                
+                for(let i = firstDay - 1; i >= 0; i--){
+                    console.log(i);
+                    this.populateCalender(i, lastDayOfPreviousMonth, true);
+                    lastDayOfPreviousMonth--;
+                }
+                // for future
+                for(let k = firstDay + lastDayOfCurrentMonth, day = 1; k < this.calenderCells.length; k++, day ++){
+                    this.populateCalender(k, day, true);
+                }
+                
+            
+            }
+
+            populateCalender(i, day, disabled){
+                this.calenderCells[i].innerHTML = day;
+                this.calenderCells[i].classList.toggle("disabled", disabled);
+                if(!disabled) this.calenderCells[i].classList.toggle("active", this.highLightCurrent(day));
+            }
+
+            getFirstDate(dt){
+                return new Date(dt.getFullYear(), dt.getMonth(), 1).getDay();
+
+            }
+
+            getLastDate(dt, p){
+                return new Date(dt.getFullYear(), dt.getMonth() + p, 0).getDate();
+            }
+            
+            highLightCurrent(day){
+                if((this.currentDate.getMonth() === this.selectedDate.getMonth()) &&
+                  (this.currentDate.getFullYear() === this.selectedDate.getFullYear()) ){
+                     return (this.currentDate.getDate() === day)      
+                } else{
+                    return false;
+                }
+            }
+            
+            previousMonth(){
+                this.selectedDate.setMonth(this.selectedDate.getMonth() - 1);
+                this.updateCalanderSelect();
+            }
+
+            nextMonth(){
+                this.selectedDate.setMonth(this.selectedDate.getMonth() + 1);
+                this.updateCalanderSelect();
+                
+            }
+
+            nextYear(){
+                this.selectedDate.setFullYear(this.selectedDate.getFullYear() + 1);
+                this.updateCalanderSelect();
+            }
+
+            previousYear(){
+                this.selectedDate.setFullYear(this.selectedDate.getFullYear() - 1);
+                this.updateCalanderSelect();
+            }
+
+            showToday(){
+                this.today.addEventListener("click", () => {
+                    this.updateCalanderSelect(true);
+                    this.displayDate(this.currentDate);
+                })
+            }
+
+            updateCalanderSelect(status = false){
+                status ? this.selectedDate = this.currentDate :  this.selectedDate;
+                this.triggerSelect(this.selectedDate.getFullYear());
+                this.displayDate(this.selectedDate);
+            }
+
+             attachNavigation(){
+                
+                this.navigation.addEventListener("click", (e) => {
+                   
+                   if(e.target.closest(".left-arrow-double")){
+                    this.previousYear();
+                   } else if(e.target.closest(".left-arrow-single")){
+                        this.previousMonth();
+                   } else if(e.target.closest(".right-arrow-double")){
+                        this.nextYear();
+                   } else if(e.target.closest(".right-arrow-single")){
+                        this.nextMonth();
+                   }     
+                })
+             }
+
+
+
+            fillCombo(){
+                
+                for(let i = 1900, j = 0; i <= 3000; i ++, j++){
+                    let op = document.createElement("option");
+                    op.text = i;
+                    op.value = i;
+                    this.selectYear.options.add(op);
+                    if(this.currentDate.getFullYear() === i) {
+                        this.selectYear.selectedIndex = j;
+                        this.selectYear.options[j].text = `${this.months[this.currentDate.getMonth()]} ${i}`;
+                        this.previousIndex = j;
+                        
+                    }
+                }
+            }
+
+            yearSelectHandler(){
+                this.selectYear.addEventListener("change", () =>  {
+                    this.chandgedDate();
+                    this.displayDate(this.selectedDate);
+                });
+
+            }
+            
+            
+            chandgedDate(){
+                
+                if( this.previousIndex != null && this.previousIndex !== this.selectYear.selectedIndex){
+                    let previousSelectedOption = this.selectYear.options[this.previousIndex];
+                    previousSelectedOption.text = previousSelectedOption.value;
+                }
+                    let currentSelectedOption = this.selectYear.options[this.selectYear.selectedIndex];
+                    this.selectedDate.setFullYear(parseInt(currentSelectedOption.value));
+                    currentSelectedOption.text = `${this.months[this.selectedDate.getMonth()]} 
+                                                        ${this.selectedDate.getFullYear()}`
+                    this.previousIndex = this.selectYear.selectedIndex;
+                }
+
+                triggerSelect(dt){
+                    this.selectYear.value = dt
+                    this.selectYear.dispatchEvent(new Event("change"));
+                } 
+                
+            
+            }
+
+
+        let a = new calenderDisplay();
+
+        
+        
+    </script>
+</body>
+</html>
